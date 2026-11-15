@@ -69,6 +69,8 @@ collections:
       - { name: features, label: Key features, widget: list, required: false, field: { name: feature, label: Feature, widget: string } }
       - { name: certifications, label: Certifications, widget: list, required: false, field: { name: certification, label: Certification, widget: string } }
       - { name: brochure, label: Brochure (PDF), widget: file, required: false }
+      - { name: video, label: Product video (MP4, 16:9), widget: file, required: false }
+      - { name: videoPoster, label: Video poster image, widget: image, required: false }
       - { name: tradePrice, label: Trade price (BDT) — leave empty to show "Contact us", widget: number, value_type: float, required: false }
       - { name: featured, label: Show on home page, widget: boolean, default: false }
       - { name: published, label: Published, widget: boolean, default: true }

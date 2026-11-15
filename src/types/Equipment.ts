@@ -13,6 +13,9 @@ export type iEquipment = {
   features?: string[];
   certifications?: string[];
   brochure?: string;
+  // Optional product video (MP4) shown above the product details, with an optional poster image
+  video?: string;
+  videoPoster?: string;
   tradePrice?: number | null;
   featured?: boolean;
   published?: boolean;

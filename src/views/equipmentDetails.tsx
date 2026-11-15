@@ -110,6 +110,27 @@ export default function EquipmentDetails({ equipment }: { equipment: iEquipment 
           </div>
         </div>
 
+        {equipment.video && (
+          <section className="pg-video" aria-labelledby="pg-video-title">
+            <Reveal>
+              <h2 className="pg-h3" id="pg-video-title">Product Video</h2>
+              <div className="pg-video-frame">
+                <video
+                  src={equipment.video}
+                  poster={equipment.videoPoster}
+                  aria-label={`${equipment.name} product video`}
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                />
+              </div>
+            </Reveal>
+          </section>
+        )}
+
         <section className="pg-details" aria-labelledby="pg-details-title">
           <Reveal>
             <h2 className="pg-h3" id="pg-details-title">Product Details</h2>

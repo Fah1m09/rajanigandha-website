@@ -61,6 +61,8 @@
     "Modular: expands to Spin 800 M1 and M2 systems"
   ],
   "brochure": "/img/products/spin-800-brochure.pdf",
+  "video": "/videos/spin-800.mp4",
+  "videoPoster": "/videos/spin-800-poster.jpg",
   "featured": false,
   "published": true,
   "order": 3
