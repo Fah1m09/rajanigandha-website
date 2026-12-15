@@ -16,11 +16,10 @@
     "@emailjs/browser": "^5.0.3",
     "@reduxjs/toolkit": "^2.13.0",
     "date-fns": "2.28.0",
-    "fix": "^0.0.6",
     "lazyload": "^2.0.0-rc.2",
     "lucide-react": "^1.61.0",
     "moment": "^2.29.4",
-    "next": "^16.4.3",
+    "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-redux": "^9.2.0"
