@@ -86,7 +86,9 @@ function ContactPage({ subject }: { subject: string }) {
             <Reveal as="article" className="pg-contact-card is-accent">
               <span className="pg-contact-icon"><Phone aria-hidden="true" /></span>
               <p className="pg-contact-label">Call our team</p>
-              {company.phones.map((phone) => <a key={phone} href={`tel:${phone}`}>{phone}</a>)}
+              {company.phones.map((phone) => <a key={phone} href={`tel:${phone}`} className="text-sm font-normal">
+                {phone}
+              </a>)}
             </Reveal>
             <Reveal as="article" className="pg-contact-card" delay={90}>
               <span className="pg-contact-icon"><Mail aria-hidden="true" /></span>

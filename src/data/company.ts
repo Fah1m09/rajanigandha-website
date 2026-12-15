@@ -6,14 +6,13 @@ export const company = {
   since: SINCE,
   city: "Dhaka",
   phone: "01730376269",
-  phones: ["01730376269", "01777799333"],
+  phones: ["01730376269", "01777799333", "+88 02 41032173", "+88 02 41032174"],
   email: "rajani@dhaka.net",
   address: ["Eastern Commercial Complex, 5th floor, Room 5/14", "73 Kakrail, Dhaka 1000, Bangladesh"],
   // TODO add full addresses for the other branches.
   branches: [
     { name: "Head office", city: "Dhaka", address: "Eastern Commercial Complex, 5th floor, Room 5/14, 73 Kakrail, Dhaka 1000" },
-    { name: "Chittagong branch", city: "Chittagong", address: "" },
-    { name: "Sylhet branch", city: "Sylhet", address: "" },
+    
   ],
   sourcingCountries: ["Spain", "Italy", "Japan", "China", "India"],
   stats: [
