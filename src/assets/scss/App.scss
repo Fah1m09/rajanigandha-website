@@ -20,7 +20,7 @@ a {
 }
 html {
   overflow-y: scroll;
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 body {
   margin: 0;

@@ -13,8 +13,8 @@
   --night-ink: #f3f3f3;
   --night-muted: #9a9a9a;
   --radius: 1.75rem;
-  --font-head: "Sora", "DM Sans", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-head: var(--font-sora), var(--font-dm-sans), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 .app-theme.dark {

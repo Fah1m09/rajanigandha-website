@@ -39,3 +39,28 @@
   from = "/news/*"
   to = "/"
   status = 301
+
+# ——— Browser caching ———
+# Next.js scripts/styles and fonts have a content hash in their name: cache for a year.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Resized photos from scripts/optimize-images.mjs: the name changes when the photo does.
+[[headers]]
+  for = "/_img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Original images, videos and brochures keep their names when replaced in the admin panel,
+# so browsers reuse them for a day, then quietly check for a new version in the background.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

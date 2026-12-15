@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Img from "../Img";
 
 type HeaderProps = {
   colorMode: { toggleColorMode: () => void };
@@ -39,7 +40,7 @@ export default function Header({ colorMode, mode }: HeaderProps) {
     >
       <div className="sh-bar">
         <Link className="sh-brand" href="/" onClick={close} aria-label="Rajanigandha International — home">
-          <img src="/img/rajanigondha.png" alt="" />
+          <Img src="/img/rajanigondha.png" alt="" sizes="48px" priority />
           <span>
             Rajanigandha
             <small>International</small>

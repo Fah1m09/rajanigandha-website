@@ -7,6 +7,7 @@ import { PageCta, ProductCard } from "../components/ui";
 import ProductGallery from "../components/ProductGallery";
 import ProductTabs from "../components/ProductTabs";
 import TrackView from "../components/TrackView";
+import LazyVideo from "../components/LazyVideo";
 
 // Server component: the route (src/app/equipments/[equipmentId]/page.tsx) finds the product.
 export default function EquipmentDetails({ equipment }: { equipment: iEquipment }) {
@@ -115,16 +116,13 @@ export default function EquipmentDetails({ equipment }: { equipment: iEquipment 
             <Reveal>
               <h2 className="pg-h3" id="pg-video-title">Product Video</h2>
               <div className="pg-video-frame">
-                <video
+                {/* Downloads only when scrolled near, so the product page itself opens fast */}
+                <LazyVideo
                   src={equipment.video}
                   poster={equipment.videoPoster}
                   aria-label={`${equipment.name} product video`}
                   controls
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                  whenVisible
                 />
               </div>
             </Reveal>

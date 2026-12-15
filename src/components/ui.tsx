@@ -7,6 +7,7 @@ import type { iEquipment } from "../types/Equipment";
 import { formatPrice } from "../data/format";
 import { company } from "../data/company";
 import { Reveal } from "./home/motion";
+import Img from "./Img";
 
 /** Equipment card used on the home slider, the catalogue grid and "related products". */
 export function ProductCard({ item, showPrice = false }: { item: iEquipment; showPrice?: boolean }) {
@@ -14,7 +15,7 @@ export function ProductCard({ item, showPrice = false }: { item: iEquipment; sho
     <Link href={`/equipments/${item.slug}`}>
       <div className="hm-product-image">
         {item.image
-          ? <img src={item.image} alt={item.name} loading="lazy" />
+          ? <Img src={item.image} alt={item.name} sizes="(max-width: 640px) 90vw, 420px" />
           : <Microscope className="hm-product-placeholder" aria-label={`${item.name} (no image yet)`} />}
         <span className="hm-sticker">{item.brand}</span>
       </div>

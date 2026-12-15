@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, Microscope, X, ZoomIn, ZoomOut } from "lucide-react";
+import Img from "./Img";
 
 type Props = { images: string[]; alt: string; badge?: string };
 
@@ -63,7 +64,7 @@ function Thumbs({ images, active, onSelect, className }: { images: string[]; act
           onClick={() => onSelect(index)}
           type="button"
         >
-          <img src={src} alt="" loading="lazy" />
+          <Img src={src} alt="" sizes="112px" />
         </button>
       ))}
     </div>
@@ -145,11 +146,12 @@ export default function ProductGallery({ images, alt, badge }: Props) {
                 tabIndex={index === active ? 0 : -1}
                 type="button"
               >
-                <img
+                <Img
                   src={src}
                   alt={multiple ? `${alt}, image ${index + 1} of ${count}` : alt}
                   draggable={false}
-                  loading={index === 0 ? "eager" : "lazy"}
+                  priority={index === 0}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </button>
             ))}
@@ -203,7 +205,9 @@ export default function ProductGallery({ images, alt, badge }: Props) {
               // Clicking the empty area around the image closes the viewer
               onClick={(event) => { if (event.target === event.currentTarget && !boxSwipe.wasSwipe()) close(); }}
             >
-              <img
+              <Img
+                sizes="100vw"
+                loading="eager"
                 alt={multiple ? `${alt}, image ${active + 1} of ${count}` : alt}
                 className={zoom ? "is-zoomed" : undefined}
                 draggable={false}

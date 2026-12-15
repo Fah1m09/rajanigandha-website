@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Asterisk, FlaskConical, Mail, Microscope, Phone, Sparkle, Wrench } from "lucide-react";
 import { Counter, Marquee, Reveal } from "../components/home/motion";
 import FeaturedSlider from "../components/home/FeaturedSlider";
+import Img from "../components/Img";
+import LazyVideo from "../components/LazyVideo";
 import { company } from "../data/company";
 import { equipmentList, reagentList } from "../data/catalog";
 
@@ -111,17 +113,8 @@ function Hero() {
 
           {/* Banner photo with a notch cut into its left edge. */}
           <div className="hm-hero-media">
-            {/* Browsers only autoplay video that is muted; playsInline stops iPhones opening it full screen. */}
-            <video
-              src={heroVideo}
-              poster={heroPoster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-            />
+            {/* The poster shows at once; the video starts downloading only after the page has loaded. */}
+            <LazyVideo src={heroVideo} poster={heroPoster} aria-hidden="true" />
             <span className="hm-hero-notch" aria-hidden="true" />
           </div>
         </div>
@@ -131,7 +124,7 @@ function Hero() {
             <p className="hm-hero-card-text">
               <span>Genuine products from {company.brands.length} trusted brands</span>
             </p>
-            {product?.image && <img src={product.image} alt="" />}
+            {product?.image && <Img src={product.image} alt="" sizes="(max-width: 768px) 100vw, 600px" loading="eager" />}
           </Link>
 
           <div className="hm-hero-card">
@@ -240,7 +233,7 @@ function Brands() {
             <Reveal as="article" className="hm-brand" delay={index * 100} key={brand.name}>
               <div className="hm-brand-top">
                 <span className="hm-brand-logo">
-                  <img src={brand.logo} alt={`${brand.name} logo`} />
+                  <Img src={brand.logo} alt={`${brand.name} logo`} sizes="120px" />
                 </span>
                 <span className="hm-sticker">Since {brand.since}</span>
               </div>

@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "start": "npm run dev",
+    "images": "node scripts/optimize-images.mjs",
+    "predev": "npm run images",
     "dev": "next dev -H 0.0.0.0",
+    "prebuild": "npm run images",
     "build": "next build",
     "prod": "npx serve out",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
@@ -35,6 +38,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "postcss": "^8.5.6",
     "sass": "^1.54.4",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.0",
     "typescript": "^5.9.3"
   }
