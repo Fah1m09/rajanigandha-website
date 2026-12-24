@@ -33,6 +33,7 @@ The chat button answers questions about tests, machines and reagents from the pr
 - `src/components/Assistant.tsx` – the chat panel
 
 It stays hidden until `NEXT_PUBLIC_ASSISTANT_ENABLED=true` and `ANTHROPIC_API_KEY` are set in Netlify.
+This is checked when the site builds, so redeploy after adding or removing the key, and make sure the key is available to builds as well as functions.
 `npm run dev` does not run Netlify functions; use `npx netlify dev` to try the assistant locally.
 
 ## Environment variables

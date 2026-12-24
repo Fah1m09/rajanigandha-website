@@ -3,8 +3,8 @@
 export type ChatTurn = { role: "user" | "assistant"; text: string };
 export type AssistantError = "busy" | "declined" | "unavailable";
 
-/** The chat button shows only when this is on, so the site works without an API key. */
-export const assistantEnabled = process.env.NEXT_PUBLIC_ASSISTANT_ENABLED === "true";
+/** Set at build time in next.config.ts: on only when the assistant is enabled and an API key exists. */
+export const assistantEnabled = process.env.ASSISTANT_READY === "true";
 export const MAX_QUESTION = 1000;
 
 const ENDPOINT = "/api/assistant";
