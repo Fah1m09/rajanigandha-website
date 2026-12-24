@@ -3,6 +3,7 @@
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { company } from "../../data/company";
+import PhoneLink from "../PhoneLink";
 
 const links = [
   { name: "Home", path: "/" },
@@ -43,7 +44,7 @@ export default function Footer() {
             <p className="sf-title">Talk to us</p>
             <ul className="sf-list">
               {company.phones.map((phone) => (
-                <li key={phone}><a className="sf-link" href={`tel:${phone}`}><Phone aria-hidden="true" />{phone}</a></li>
+                <li key={phone}><PhoneLink className="sf-link" phone={phone} icon={<Phone aria-hidden="true" />} /></li>
               ))}
               <li><a className="sf-link" href={`mailto:${company.email}`}><Mail aria-hidden="true" />{company.email}</a></li>
             </ul>

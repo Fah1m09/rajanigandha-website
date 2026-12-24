@@ -240,6 +240,9 @@
 
 .sf-list { display: grid; gap: 0.6rem; }
 
+// Phone numbers: keep on one line, with even digit widths so stacked numbers line up
+.phone-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
 .sf-link {
   display: inline-flex;
   align-items: center;

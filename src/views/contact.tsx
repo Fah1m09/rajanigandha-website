@@ -4,6 +4,8 @@ import { Suspense, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { company } from "../data/company";
+import { intlPhone } from "../data/phone";
+import PhoneLink from "../components/PhoneLink";
 import { Reveal } from "../components/home/motion";
 import { trackLead } from "../services/analytics";
 import { sendContactEmail } from "../services/email";
@@ -88,7 +90,7 @@ function ContactPage({ subject }: { subject: string }) {
               <p className="pg-contact-label">Call our team</p>
               <ul className="pg-contact-phones">
                 {company.phones.map((phone) => (
-                  <li key={phone}><a href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a></li>
+                  <li key={phone}><PhoneLink phone={phone} /></li>
                 ))}
               </ul>
             </Reveal>
@@ -114,7 +116,7 @@ function ContactPage({ subject }: { subject: string }) {
                 <div className="pg-form-done" role="status">
                   <CheckCircle2 aria-hidden="true" />
                   <h3>Thanks, your message is on its way.</h3>
-                  <p>Our team will get back to you soon. For anything urgent, call {company.phone}.</p>
+                  <p>Our team will get back to you soon. For anything urgent, call <PhoneLink phone={company.phone} />.</p>
                   <button className="hm-btn hm-btn-ghost" type="button" onClick={() => setStatus("idle")}>
                     Send another message
                   </button>
@@ -194,7 +196,7 @@ function ContactPage({ subject }: { subject: string }) {
                     </li>
                   ))}
                 </ul>
-                <a className="hm-link" href={`tel:${company.phone}`}>
+                <a className="hm-link" href={`tel:${intlPhone(company.phone)}`}>
                   Call to find your nearest office <ArrowUpRight aria-hidden="true" />
                 </a>
               </Reveal>

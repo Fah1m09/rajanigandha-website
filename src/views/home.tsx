@@ -4,6 +4,7 @@ import { Counter, Marquee, Reveal } from "../components/home/motion";
 import FeaturedSlider from "../components/home/FeaturedSlider";
 import Img from "../components/Img";
 import LazyVideo from "../components/LazyVideo";
+import PhoneLink from "../components/PhoneLink";
 import { company } from "../data/company";
 import { equipmentList, reagentList } from "../data/catalog";
 
@@ -284,7 +285,7 @@ function Cta() {
             <Link className="hm-btn hm-btn-primary" href="/contact">
               Request a quote <ArrowUpRight aria-hidden="true" />
             </Link>
-            <a className="hm-cta-contact" href={`tel:${company.phone}`}><Phone aria-hidden="true" /> {company.phone}</a>
+            <PhoneLink className="hm-cta-contact" phone={company.phone} icon={<Phone aria-hidden="true" />} />
             <a className="hm-cta-contact" href={`mailto:${company.email}`}><Mail aria-hidden="true" /> {company.email}</a>
           </div>
         </Reveal>

@@ -8,6 +8,7 @@ import { formatPrice } from "../data/format";
 import { company } from "../data/company";
 import { Reveal } from "./home/motion";
 import Img from "./Img";
+import PhoneLink from "./PhoneLink";
 
 /** Equipment card used on the home slider, the catalogue grid and "related products". */
 export function ProductCard({ item, showPrice = false }: { item: iEquipment; showPrice?: boolean }) {
@@ -175,9 +176,7 @@ export function PageCta({ title, text }: { title: string; text: string }) {
             <Link className="hm-btn hm-btn-primary" href="/contact">
               Request a quote <ArrowUpRight aria-hidden="true" />
             </Link>
-            <a className="pg-cta-phone" href={`tel:${company.phone}`}>
-              <Phone aria-hidden="true" /> {company.phone}
-            </a>
+            <PhoneLink className="pg-cta-phone" phone={company.phone} icon={<Phone aria-hidden="true" />} />
           </div>
         </Reveal>
       </div>

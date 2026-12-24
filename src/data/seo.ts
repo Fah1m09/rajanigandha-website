@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import type { iEquipment } from "../types/Equipment";
 import { company } from "./company";
+import { intlPhone } from "./phone";
 
 // Main web address. Netlify sets URL during builds; SITE_URL overrides it (e.g. for a custom domain).
 export const siteUrl = (process.env.SITE_URL || process.env.URL || "http://localhost:3000").replace(/\/$/, "");
 
 export const absoluteUrl = (path: string) => (/^https?:/.test(path) ? path : `${siteUrl}${path.startsWith("/") ? "" : "/"}${path}`);
-
-/** Phone in international format for structured data, e.g. 01730376269 -> +8801730376269 */
-const intlPhone = (phone: string) => phone.replace(/^0/, "+880");
 
 /** Cuts text at a word boundary so it fits a search result snippet. */
 export function clip(text: string, max = 158) {
