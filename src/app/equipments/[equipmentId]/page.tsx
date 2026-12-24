@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import EquipmentDetails from "../../../views/equipmentDetails";
 import JsonLd from "../../../components/JsonLd";
 import { equipmentList, findEquipment } from "../../../data/catalog";
+import { fullName, typeOf } from "../../../data/landing";
 import { breadcrumbSchema, clip, equipmentImages, equipmentPath, pageMeta, productSchema } from "../../../data/seo";
 
 type Props = { params: Promise<{ equipmentId: string }> };
@@ -23,10 +24,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const equipment = findEquipment((await params).equipmentId);
   if (!equipment) return {};
-  const lead = `${equipment.brand} ${equipment.name} in Bangladesh.`;
+  const name = fullName(equipment);
+  const lead = `${name} in Bangladesh.`;
   const images = equipmentImages(equipment);
   return pageMeta({
-    title: `${equipment.name} by ${equipment.brand}`,
+    title: { absolute: `${name} Price in Bangladesh` },
     description: clip(`${lead} ${equipment.summary ?? "Price, specifications and service from Rajanigandha International."}`),
     // Old numeric links point search engines to the slug address
     path: equipmentPath(equipment),
@@ -37,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const equipment = findEquipment((await params).equipmentId);
   if (!equipment) notFound();
+  const type = typeOf(equipment);
   return (
     <>
       <JsonLd data={productSchema(equipment)} />
@@ -44,6 +47,7 @@ export default async function Page({ params }: Props) {
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
           { name: "Equipment", path: "/equipments" },
+          ...(type ? [{ name: type.plural, path: type.path }] : []),
           { name: equipment.name, path: equipmentPath(equipment) },
         ])}
       />

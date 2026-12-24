@@ -7,6 +7,7 @@ import LazyVideo from "../components/LazyVideo";
 import PhoneLink from "../components/PhoneLink";
 import { company } from "../data/company";
 import { equipmentList, reagentList } from "../data/catalog";
+import { brandPath, groupPathForCategory } from "../data/landing";
 
 const featured = (() => {
   const picked = equipmentList.filter((item) => item.featured);
@@ -241,9 +242,9 @@ function Brands() {
               <h3>{brand.name}</h3>
               <div className="hm-brand-origin">{brand.origin}</div>
               <p>{brand.description}</p>
-              <a className="hm-link" href={brand.href} target="_blank" rel="noreferrer">
-                Visit {brand.name} <ArrowUpRight aria-hidden="true" />
-              </a>
+              <Link className="hm-link" href={brandPath(brand.name) ?? "/brands"}>
+                See {brand.name} products <ArrowUpRight aria-hidden="true" />
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -261,7 +262,7 @@ function ReagentRange() {
         <div className="hm-tiles">
           {reagentCategories.map((category, index) => (
             <Reveal delay={index * 80} key={category.name}>
-              <Link className="hm-tile" href={`/reagent?category=${encodeURIComponent(category.name)}`}>
+              <Link className="hm-tile" href={groupPathForCategory(category.name) ?? `/reagent?category=${encodeURIComponent(category.name)}`}>
                 <span className="hm-tile-count">{category.products}</span>
                 <span className="hm-tile-name">{category.name}</span>
                 <span className="hm-round-arrow" aria-hidden="true"><ArrowUpRight /></span>

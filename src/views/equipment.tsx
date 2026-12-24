@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import type { iEquipment } from "../types/Equipment";
 import { Reveal } from "../components/home/motion";
@@ -9,7 +9,8 @@ import { useSetCategoryParam } from "../hooks/useCategoryParam";
 
 const ALL = "All";
 
-type Props = { equipmentList: iEquipment[] };
+// `children` are the links to the landing pages, shown under the catalogue
+type Props = { equipmentList: iEquipment[]; children?: ReactNode };
 
 // The pre-rendered HTML shows every product; the ?category= filter is applied in the browser.
 export default function Equipment(props: Props) {
@@ -24,7 +25,7 @@ function CatalogFromUrl(props: Props) {
   return <Catalog {...props} requested={useSearchParams().get("category")} />;
 }
 
-function Catalog({ equipmentList, requested }: Props & { requested: string | null }) {
+function Catalog({ equipmentList, requested, children }: Props & { requested: string | null }) {
   const categoryOptions = useMemo(() => [
     { value: ALL, label: "All equipment", count: equipmentList.length },
     ...Array.from(new Set(equipmentList.map((item) => item.category))).map((category) => ({
@@ -95,6 +96,8 @@ function Catalog({ equipmentList, requested }: Props & { requested: string | nul
           </div>
         </div>
       </section>
+
+      <div className="hm-wrap pg-landing">{children}</div>
 
       <PageCta
         title="Can’t find the analyzer you need?"

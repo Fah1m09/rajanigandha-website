@@ -9,6 +9,7 @@ const links = [
   { name: "Home", path: "/" },
   { name: "Equipment", path: "/equipments" },
   { name: "Reagents", path: "/reagent" },
+  { name: "Brands", path: "/brands" },
   { name: "Contact", path: "/contact" },
 ];
 

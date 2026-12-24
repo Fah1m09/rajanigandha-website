@@ -39,3 +39,4 @@ next-env.d.ts
 # Made by scripts/optimize-images.mjs on every dev/build run
 public/_img
 src/generated
+catalog

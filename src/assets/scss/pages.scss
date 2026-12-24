@@ -1013,6 +1013,68 @@
 }
 .pg-branch-name { font-weight: 700; }
 
+// ——— Search landing pages (equipment types, reagent groups, brands) ———
+.pg-title-landing { max-width: 20ch; }
+.pg-landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(1rem, 2vw, 2rem);
+  &:empty { display: none; }
+}
+.pg-crumbs {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  ol { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; }
+  li :is(a, span) { font-size: 0.9rem; line-height: 1.4; }
+  li + li::before { content: "/"; margin-right: 0.5rem; opacity: 0.6; }
+  a:hover { color: var(--ink); text-decoration: underline; }
+  [aria-current] { color: var(--ink); }
+}
+.pg-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.pg-pill.is-plain { padding-inline: 1.1rem; }
+// Long names wrap instead of running off small screens
+.pg-links .pg-pill { max-width: 100%; padding-block: 0.35rem; white-space: normal; }
+.pg-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  p { max-width: 65ch; line-height: 1.6; }
+}
+.pg-points {
+  display: grid;
+  gap: 0.75rem;
+  p + & { margin-top: 1.25rem; }
+  li { display: flex; gap: 0.75rem; line-height: 1.5; }
+  svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; color: var(--accent-text); }
+}
+.pg-faq {
+  > div { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  dt { font-size: 1.15rem; font-weight: 700; }
+  dd { max-width: 70ch; margin: 0.5rem 0 0; color: var(--muted); line-height: 1.6; }
+}
+.pg-landing .pg-table thead th { color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.pg-figures { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+.pg-brand-about { max-width: 65ch; font-size: 1.1rem; line-height: 1.6; }
+.pg-brand-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  min-height: 14rem;
+  padding: 1.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 200ms ease;
+  h2 { margin-top: auto; font-size: 1.5rem; }
+  .hm-round-arrow { position: absolute; top: 1.25rem; right: 1.25rem; }
+  &:hover { border-color: var(--ink); }
+  &:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+}
+
 // ——— Responsive ———
 @media (max-width: 960px) {
   .pg-detail-grid, .pg-contact-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1058,6 +1120,7 @@
   .pg-table td[data-label="Category"]::before { content: none; }
   .pg-table td[data-label="Category"] { grid-column: 1 / -1; }
   .pg-table-action { grid-column: 2; grid-row: 3 / span 2; align-self: center; }
+  .pg-table .pg-table-wide { grid-column: 1 / -1; }
   .pg-pager { justify-content: space-between; }
 }
 

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Equipment from "../../views/equipment";
 import JsonLd from "../../components/JsonLd";
 import { equipmentList } from "../../data/catalog";
-import { absoluteUrl, clip, equipmentPath, listText, pageMeta, unique } from "../../data/seo";
+import { brandPages, typePages } from "../../data/landing";
+import { clip, itemListSchema, listText, pageMeta, unique } from "../../data/seo";
+import { LinkPills } from "../../views/landing";
 
 const brands = unique(equipmentList.map((item) => item.brand));
 
@@ -14,24 +16,14 @@ export const metadata: Metadata = pageMeta({
   path: "/equipments",
 });
 
-const itemList = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Diagnostic equipment",
-  numberOfItems: equipmentList.length,
-  itemListElement: equipmentList.map((item, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: item.name,
-    url: absoluteUrl(equipmentPath(item)),
-  })),
-};
-
 export default function Page() {
   return (
     <>
-      <JsonLd data={itemList} />
-      <Equipment equipmentList={equipmentList} />
+      <JsonLd data={itemListSchema("Diagnostic equipment", equipmentList)} />
+      <Equipment equipmentList={equipmentList}>
+        <LinkPills title="Browse by type" links={typePages.map((type) => ({ name: type.plural, path: type.path, count: type.items.length }))} />
+        <LinkPills title="Browse by brand" links={brandPages.map(({ name, path }) => ({ name, path }))} />
+      </Equipment>
     </>
   );
 }

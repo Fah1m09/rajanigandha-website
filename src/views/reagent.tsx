@@ -1,11 +1,11 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpDown, ArrowUpRight } from "lucide-react";
 import type { iReagent } from "../types/Reagent";
-import { formatPrice } from "../data/format";
+import { formatPrice, reagentQuoteLink } from "../data/format";
 import { CategoryTabs, PageCta, SearchBox } from "../components/ui";
 import { useSetCategoryParam } from "../hooks/useCategoryParam";
 
@@ -26,12 +26,8 @@ const columns: { key: SortKey; label: string }[] = [
   { key: "price", label: "Trade price" },
 ];
 
-const quoteLink = (row: Row) => {
-  const details = [row.method, row.size, row.code && `Ref. ${row.code}`].filter(Boolean).join(", ");
-  return `/contact?subject=${encodeURIComponent(`Quote request: ${row.name} (${details})`)}`;
-};
-
-type Props = { reagentList: iReagent[] };
+// `children` are the links to the landing pages, shown under the catalogue
+type Props = { reagentList: iReagent[]; children?: ReactNode };
 
 type Requested = { category: string | null; group: string | null };
 
@@ -49,7 +45,7 @@ function CatalogFromUrl(props: Props) {
   return <Catalog {...props} requested={{ category: params.get("category"), group: params.get("group") }} />;
 }
 
-function Catalog({ reagentList, requested }: Props & { requested: Requested }) {
+function Catalog({ reagentList, requested, children }: Props & { requested: Requested }) {
   const allRows: Row[] = useMemo(() => reagentList.flatMap((reagent) =>
     reagent.packSizes.map((pack, index) => ({
       key: `${reagent.slug}-${index}`,
@@ -216,7 +212,7 @@ function Catalog({ reagentList, requested }: Props & { requested: Requested }) {
                           {formatPrice(row.price) ?? <span className="pg-muted">On request</span>}
                         </td>
                         <td className="pg-table-action">
-                          <Link href={quoteLink(row)} aria-label={`Request a quote for ${row.name}, ${row.size}`}>
+                          <Link href={reagentQuoteLink(row)} aria-label={`Request a quote for ${row.name}, ${row.size}`}>
                           Quote <ArrowUpRight aria-hidden="true" />
                           </Link>
                         </td>
@@ -258,6 +254,8 @@ function Catalog({ reagentList, requested }: Props & { requested: Requested }) {
           </div>
         </div>
       </section>
+
+      <div className="hm-wrap pg-landing">{children}</div>
 
       <PageCta
         title="Need reagents for your analyzer?"

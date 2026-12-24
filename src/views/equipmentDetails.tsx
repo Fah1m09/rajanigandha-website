@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BadgeCheck, Check, Download, Headphones, ShieldCheck, Wrench } from "lucide-react";
 import type { iEquipment } from "../types/Equipment";
 import { equipmentList, formatPrice } from "../data/catalog";
+import { brandPath, machinePageFor, typeOf } from "../data/landing";
 import { Reveal } from "../components/home/motion";
 import { PageCta, ProductCard } from "../components/ui";
 import ProductGallery from "../components/ProductGallery";
@@ -38,6 +39,10 @@ export default function EquipmentDetails({ equipment }: { equipment: iEquipment 
     </p>
   );
 
+  const type = typeOf(equipment);
+  const brandHref = brandPath(equipment.brand);
+  const reagents = machinePageFor(equipment);
+
   const viewItem = {
     content_ids: [equipment.slug],
     content_name: equipment.name,
@@ -64,8 +69,14 @@ export default function EquipmentDetails({ equipment }: { equipment: iEquipment 
             <p className="hm-eyebrow">{equipment.category}</p>
             <h1 className="pg-title pg-title-sm">{equipment.name}</h1>
             <dl className="pg-meta">
-              <div><dt>Brand</dt><dd>{equipment.brand}</dd></div>
-              <div><dt>Category</dt><dd>{equipment.category}</dd></div>
+              <div><dt>Brand</dt><dd>{brandHref ? <Link className="hm-link" href={brandHref}>{equipment.brand}</Link> : equipment.brand}</dd></div>
+              <div><dt>Category</dt><dd>{type ? <Link className="hm-link" href={type.path}>{equipment.category}</Link> : equipment.category}</dd></div>
+              {reagents && (
+                <div>
+                  <dt>Reagents</dt>
+                  <dd><Link className="hm-link" href={reagents.path}>{reagents.items.length} matching items</Link></dd>
+                </div>
+              )}
             </dl>
             {equipment.summary && <p className="pg-lead">{equipment.summary}</p>}
 
