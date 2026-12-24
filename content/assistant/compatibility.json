@@ -1,0 +1,108 @@
+{
+  "entries": [
+    {
+      "machine": "spin-360E",
+      "category": "Dedicated Lines",
+      "group": "Spin230 /Spin 360E",
+      "confirmed": true
+    },
+    {
+      "machine": "spin-640",
+      "category": "Dedicated Lines",
+      "group": "Spin 640 Plus",
+      "confirmed": true
+    },
+    {
+      "machine": "spin-800",
+      "category": "Dedicated Lines",
+      "group": "Spin 800",
+      "confirmed": true
+    },
+    {
+      "machine": "cli-1600",
+      "category": "Cli-1600",
+      "confirmed": true
+    },
+    {
+      "machine": "fli-100",
+      "category": "Fli-100",
+      "confirmed": true
+    },
+    {
+      "machine": "hlc-100",
+      "category": "Hlc-100",
+      "confirmed": true
+    },
+    {
+      "machine": "ionex",
+      "category": "Jokoh IoNEX",
+      "confirmed": true
+    },
+    {
+      "machine": "spincell-5-plus",
+      "category": "Hematology",
+      "group": "Spincell 5 Reagents",
+      "confirmed": true
+    },
+    {
+      "machine": "spincell-5-compact",
+      "category": "Hematology",
+      "group": "Spincell 5 Reagents",
+      "confirmed": true
+    },
+    {
+      "machine": "spincell-3",
+      "category": "Hematology",
+      "group": "Spincell 3 Reagents",
+      "confirmed": true
+    },
+    {
+      "machine": "ionex-auto-loader",
+      "category": "Jokoh IoNEX",
+      "confirmed": false,
+      "note": "The reagents are labelled IoNEX; confirm they are the same for the Auto Loader."
+    },
+    {
+      "machine": "arx-199i",
+      "category": "Clinical Chemistry",
+      "confirmed": false,
+      "note": "General-purpose reagents; confirm which tests are programmed."
+    },
+    {
+      "machine": "arx-199i",
+      "category": "Immuno Chemistry",
+      "confirmed": false,
+      "note": "The machine supports turbidimetry; confirm which kits suit it."
+    },
+    {
+      "machine": "rx-50v",
+      "category": "Clinical Chemistry",
+      "confirmed": false,
+      "note": "General-purpose reagents; confirm which tests are programmed."
+    },
+    {
+      "machine": "rx-50v",
+      "category": "Coagulation",
+      "confirmed": false,
+      "note": "The machine runs PT and APTT; confirm the reagents."
+    },
+    {
+      "machine": "pulsar-250",
+      "category": "Clinical Chemistry",
+      "confirmed": false,
+      "note": "General-purpose reagents; confirm which tests are programmed."
+    },
+    {
+      "machine": "arx-clot-4",
+      "category": "Coagulation",
+      "confirmed": false,
+      "note": "Open system; confirm the reagents."
+    },
+    {
+      "machine": "arx-clot-sc",
+      "category": "Coagulation",
+      "confirmed": false,
+      "note": "Open system; confirm the reagents."
+    }
+  ]
+}

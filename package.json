@@ -6,15 +6,17 @@
   "scripts": {
     "start": "npm run dev",
     "images": "node scripts/optimize-images.mjs",
-    "predev": "npm run images",
+    "assistant": "node scripts/build-assistant-catalog.mjs",
+    "predev": "npm run images && npm run assistant",
     "dev": "next dev -H 0.0.0.0",
-    "prebuild": "npm run images",
+    "prebuild": "npm run images && npm run assistant",
     "build": "next build",
     "prod": "npx serve out",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@babel/core": "7.18.5",
     "@emailjs/browser": "^5.0.3",
     "@reduxjs/toolkit": "^2.13.0",

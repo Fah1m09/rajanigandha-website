@@ -1,0 +1,156 @@
+// Floating product assistant. Uses the design tokens from brand.scss.
+.as {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 60; // above the sticky header (50)
+  font-family: var(--font-body);
+  color: var(--ink);
+
+  svg { width: 1.15rem; height: 1.15rem; flex: none; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+}
+
+.as-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  margin-left: auto;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  &.is-open { display: none; }
+}
+
+.as-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(25rem, calc(100vw - 2rem));
+  height: min(40rem, calc(100dvh - 7rem));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.55);
+}
+
+.as-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 1.25rem;
+  background: var(--night);
+  color: var(--night-ink);
+  h2 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
+  p { color: var(--night-muted); font-size: 0.85rem; }
+}
+.as-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+}
+.as-icon:hover { background: rgba(255, 255, 255, 0.12); }
+
+.as-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.as-suggestions {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  button {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    text-align: left;
+    font-weight: 600;
+  }
+  button:hover { border-color: var(--ink); }
+}
+
+.as-turn {
+  margin-bottom: 1rem;
+  > :not(.sr-only) + * { margin-top: 0.6rem; }
+  ul { display: grid; gap: 0.35rem; margin-left: 0; padding-left: 1.1rem; list-style: disc; }
+  a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  &.is-user {
+    width: fit-content;
+    max-width: 85%;
+    margin-left: auto;
+    padding: 0.6rem 0.95rem;
+    border-radius: 1.1rem 1.1rem 0.25rem 1.1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    white-space: pre-wrap;
+  }
+}
+.as-waiting { color: var(--muted); }
+.as-error { padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 1rem; a { font-weight: 700; } }
+
+.as-handoff {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem 0;
+  a {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  a:hover { background: var(--ink); color: var(--surface); }
+}
+
+.as-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem 0.5rem;
+  textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 1rem; // below 16px, iPhones zoom in when the field is tapped
+  }
+  textarea::placeholder { color: var(--muted); }
+}
+.as-send {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  &:disabled { opacity: 0.4; cursor: default; }
+}
+.as-note { padding: 0 1.25rem 0.9rem; color: var(--muted); font-size: 0.75rem; }
+
+@media (max-width: 640px) {
+  .as-panel { position: fixed; inset: 0; width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+}
+@media print { .as { display: none; } }

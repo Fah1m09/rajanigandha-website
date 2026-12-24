@@ -8,6 +8,8 @@ export const company = {
   // Without country code or leading 0; +880 is added when shown and dialled (see phone.ts).
   phone: "1730376269",
   phones: ["1730376269", "1777799333", "241032173", "241032174"],
+  // Used by the assistant's "WhatsApp us" button
+  whatsapp: "1730376269",
   email: "rajani@dhaka.net",
   address: ["Eastern Commercial Complex, 5th floor, Room 5/14", "73 Kakrail, Dhaka 1000, Bangladesh"],
   // TODO add full addresses for the other branches.

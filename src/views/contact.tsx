@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { company } from "../data/company";
@@ -9,6 +9,7 @@ import PhoneLink from "../components/PhoneLink";
 import { Reveal } from "../components/home/motion";
 import { trackLead } from "../services/analytics";
 import { sendContactEmail } from "../services/email";
+import { takeContactDraft } from "../services/assistant";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -26,11 +27,21 @@ export default function Contact() {
 }
 
 function ContactFromUrl() {
-  return <ContactPage subject={useSearchParams().get("subject") ?? ""} />;
+  const subject = useSearchParams().get("subject") ?? "";
+  // The key restarts the form when a link on this same page (e.g. in the assistant) changes the subject
+  return <ContactPage key={subject} subject={subject} />;
 }
 
 function ContactPage({ subject }: { subject: string }) {
   const [status, setStatus] = useState<Status>("idle");
+  const message = useRef<HTMLTextAreaElement>(null);
+
+  // "Request a quote" in the assistant leaves a summary of the chat for this field
+  useEffect(() => {
+    if (!subject) return;
+    const draft = takeContactDraft();
+    if (draft && message.current && !message.current.value) message.current.value = draft;
+  }, [subject]);
 
   // Messages are emailed through EmailJS (see services/email.ts).
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -152,7 +163,7 @@ function ContactPage({ subject }: { subject: string }) {
                   </label>
                   <label>
                     <span>Message *</span>
-                    <textarea name="message" placeholder="Tell us what you need…" required rows={5} />
+                    <textarea ref={message} name="message" placeholder="Tell us what you need…" required rows={5} />
                   </label>
                   {status === "error" && (
                     <p className="pg-form-error" role="alert">

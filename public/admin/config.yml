@@ -115,3 +115,23 @@ collections:
           - { name: tradePrice, label: Trade price (BDT) — leave empty to show "On request", widget: number, value_type: float, required: false }
       - { name: published, label: Published, widget: boolean, default: true }
       - { name: order, label: Display order, widget: number, value_type: int, default: 100 }
+
+  - name: assistant
+    label: Assistant
+    files:
+      - name: compatibility
+        label: Which reagents suit which machine
+        file: content/assistant/compatibility.json
+        format: json
+        fields:
+          - name: entries
+            label: Matches
+            label_singular: Match
+            widget: list
+            summary: "{{machine}} · {{category}} {{group}} · confirmed: {{confirmed}}"
+            fields:
+              - { name: machine, label: Machine, widget: relation, collection: equipment, value_field: "{{slug}}", display_fields: [name], search_fields: [name] }
+              - { name: category, label: "Reagent category (spelled exactly as in Reagents)", widget: string }
+              - { name: group, label: "Reagent subgroup (leave empty for the whole category)", widget: string, required: false }
+              - { name: confirmed, label: "Confirmed by an engineer (the assistant then states it as fact)", widget: boolean, default: false, required: false }
+              - { name: note, label: "Note for the assistant (optional)", widget: string, required: false }

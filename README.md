@@ -22,6 +22,19 @@ The site is exported as static HTML (`output: "export"`) and hosted on Netlify.
 - `content/` – product JSON, edited through the admin panel at `/admin`
 - `netlify/functions/track.mts` – server-side analytics endpoint
 
+## Website assistant
+
+The chat button answers questions about tests, machines and reagents from the product catalogue.
+
+- `netlify/functions/assistant.mts` – the endpoint (`/api/assistant`) and the assistant's instructions
+- `scripts/build-assistant-catalog.mjs` – turns `/content` into the text the assistant reads (runs before dev and build)
+- `content/assistant/compatibility.json` – which reagents suit which machine, edited at `/admin`. Only entries
+  marked confirmed are stated as fact; for the others visitors are told to check with an engineer.
+- `src/components/Assistant.tsx` – the chat panel
+
+It stays hidden until `NEXT_PUBLIC_ASSISTANT_ENABLED=true` and `ANTHROPIC_API_KEY` are set in Netlify.
+`npm run dev` does not run Netlify functions; use `npx netlify dev` to try the assistant locally.
+
 ## Environment variables
 
 See `.env.example`. Browser-side values use the `NEXT_PUBLIC_` prefix;

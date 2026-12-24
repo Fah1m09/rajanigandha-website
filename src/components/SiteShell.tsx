@@ -5,6 +5,8 @@ import { Provider } from "react-redux";
 import store from "../store";
 import Header from "./Header/Header";
 import Footer from "./Footer/Footer";
+import Assistant from "./Assistant";
+import { assistantEnabled } from "../services/assistant";
 import Loader from "../features/Loader/Loader";
 
 // Everything that used to live in App.tsx: theme state, Redux, header and footer around each page.
@@ -22,6 +24,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         {children}
         <Loader />
         <Footer />
+        {assistantEnabled && <Assistant />}
       </div>
     </Provider>
   );

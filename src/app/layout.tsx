@@ -6,6 +6,7 @@ import "../assets/scss/App.scss";
 import "../assets/scss/brand.scss";
 import "../assets/scss/home.scss";
 import "../assets/scss/pages.scss";
+import "../assets/scss/assistant.scss";
 import SiteShell from "../components/SiteShell";
 import RouteTracker from "../components/RouteTracker";
 import { siteUrl } from "../data/seo";
