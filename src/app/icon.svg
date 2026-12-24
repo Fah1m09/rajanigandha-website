@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The test-tube "R" from the logo, with heavier strokes so it reads at 16px -->
+  <path d="M10 6V49a10.5 10.5 0 0 0 21 0V6Z" fill="#fff"/>
+  <path d="M14 29q6.5 5 13 0V49a6.5 6.5 0 0 1-13 0Z" fill="#d92b2b"/>
+  <circle cx="20.5" cy="18" r="4.5" fill="#d92b2b"/>
+  <path d="M10 6V49a10.5 10.5 0 0 0 21 0V6M10 6H38a15 15 0 0 1 0 30H31L54 59" fill="none" stroke="#3cb54a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
